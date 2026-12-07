@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perq Vault</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 370px;
+      background: #0d0d11;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f5d061, #c59b27);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      font-size: 10px;
+      background: #1d1d26;
+      border: 1px solid #2e2e3a;
+      color: #d4af37;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .savings-card {
+      background: linear-gradient(135deg, #1a1822, #121218);
+      border: 1px solid #d4af37;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .savings-label { font-size: 11px; color: #a1a1aa; }
+    .savings-amount { font-size: 22px; font-weight: 800; color: #f5d061; }
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #16161d;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab {
+      background: #181820;
+      border: 1px solid #272732;
+      color: #a1a1aa;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: #d4af37;
+      color: #111;
+      font-weight: 700;
+      border-color: #d4af37;
+    }
+    .perk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .card {
+      background: #15151c;
+      border: 1px solid #252530;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; }
+    .card-save { font-size: 12px; font-weight: 700; color: #f5d061; }
+    .card-desc { font-size: 12px; color: #b4b4be; margin-bottom: 8px; }
+    .proof-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      background: #20202b;
+      color: #e4e4e7;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-guide { background: #23232f; color: #fff; }
+    .btn-claim { background: #d4af37; color: #111; }
+    .btn-claim.unlocked { background: #22c55e; color: #052e16; }
+    .checklist {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #2e2e3a;
+      font-size: 11px;
+      color: #d4d4d8;
+      display: none;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">Perq.</div>
+    <div class="badge">REVA ID • VERIFIED READY</div>
+  </div>
+
+  <div class="savings-card">
+    <div>
+      <div class="savings-label">Unlocked Yearly Savings</div>
+      <div class="savings-amount" id="total-savings">₹0 / yr</div>
+    </div>
+    <div style="text-align:right; font-size:11px; color:#a1a1aa;">
+      <span id="unlocked-count">0</span> Perks<br/>Active
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span>Only ID Card Photo Perks (No .edu needed)</span>
+    <input type="checkbox" id="id-only-toggle" />
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="tech">Tech & Dev</button>
+    <button class="tab" data-cat="streaming">Streaming</button>
+    <button class="tab" data-cat="travel">Travel</button>
+    <button class="tab" data-cat="campus">Near Campus</button>
+  </div>
+
+  <div class="perk-list" id="perk-list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

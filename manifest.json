@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Perq — Student Access, Simplified",
+  "version": "1.0",
+  "description": "Auto-detects student perks & shows exact ID-card verification steps.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open Perq Vault"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.spotify.com/*",
+        "*://*.youtube.com/*",
+        "*://*.github.com/*",
+        "*://*.notion.so/*",
+        "*://*.figma.com/*",
+        "*://*.goindigo.in/*",
+        "*://*.airindia.com/*",
+        "*://*.samsung.com/*",
+        "*://*.apple.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
