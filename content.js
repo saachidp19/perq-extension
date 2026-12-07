@@ -8,120 +8,183 @@
     categories: [
       {
         id: "video",
-        label: "Streaming & Video Perks",
-        matches: ["youtube", "primevideo", "netflix"],
+        label: "Streaming",
+        matches: ["youtube", "primevideo", "netflix", "hotstar", "jiocinema"],
         theme: {
-          bg: "#140909",
-          surface: "#241010",
-          secondaryBtn: "#331616",
-          border: "#ff0033",
-          accentStart: "#ff2e4c",
-          accentEnd: "#cc0022",
+          bg: "#121011",
+          surface: "#1b1718",
+          border: "rgba(255, 255, 255, 0.09)",
+          accent: "#ef4444",
+          accentHover: "#dc2626",
           accentText: "#ffffff",
-          highlight: "#ff4d67",
-          divider: "#451c1c"
+          muted: "#a1a1aa",
+          text: "#f4f4f5"
         },
         offers: [
           {
             match: "youtube",
             brand: "YouTube Premium Student",
-            offer: "Ad-free YouTube + YT Music at ₹89/mo",
-            savings: "₹720/yr",
+            price: "₹89/mo",
+            savings: "Save ₹720/yr",
             proof: "Dated College ID Card (SheerID)",
             url: "https://www.youtube.com/premium/student",
             steps: [
-              "1. Open YouTube Student & click Try It Free.",
-              "2. Verify via SheerID with your dated college ID.",
-              "3. Activate ₹89/month student billing."
+              "1. Open YouTube Student and select the student plan.",
+              "2. Upload a clear photo of your dated college ID via SheerID.",
+              "3. Confirm your student billing (renewed yearly)."
             ]
           },
           {
             match: "primevideo",
             brand: "Prime Youth Offer (18–24)",
-            offer: "50% Cashback on Prime Video & Shopping",
-            savings: "₹750/yr",
-            proof: "Age Verification (18–24 ID)",
+            price: "50% cashback",
+            savings: "Save ₹750/yr",
+            proof: "ID & selfie age check (18–24)",
             url: "https://www.amazon.in/amazonprime",
             steps: [
-              "1. Join Prime & open Youth Offer page.",
-              "2. Upload ID + selfie to verify age 18–24.",
-              "3. Receive 50% cashback."
+              "1. Open the Prime Youth Offer page.",
+              "2. Complete quick age verification (18–24).",
+              "3. Receive eligible cashback on your membership."
             ]
           },
           {
             match: "apple",
-            brand: "Apple Music + Free Apple TV+",
-            offer: "₹59/mo Music + complimentary Apple TV+",
-            savings: "₹1,600/yr",
-            proof: "UNiDAYS Student Verification",
+            brand: "Apple Music + Apple TV+",
+            price: "₹59/mo",
+            savings: "Save ₹1,600/yr",
+            proof: "UNiDAYS student verification",
             url: "https://music.apple.com/in/browse",
             steps: [
-              "1. Choose Student Plan in Apple Music.",
-              "2. Verify student status via UNiDAYS.",
-              "3. Unlock Apple TV+ for free."
+              "1. Pick the Student plan in Apple Music.",
+              "2. Verify through UNiDAYS with your college details.",
+              "3. Access both Apple Music and Apple TV+."
             ]
           }
         ]
       },
       {
         id: "music",
-        label: "Music & Audio Perks",
-        matches: ["spotify", "jiosaavn", "gaana"],
+        label: "Music",
+        matches: ["spotify", "jiosaavn", "gaana", "wynk", "audible"],
         theme: {
-          bg: "#0b140e",
-          surface: "#132419",
-          secondaryBtn: "#1a3323",
-          border: "#1db954",
-          accentStart: "#1ed760",
-          accentEnd: "#169c46",
-          accentText: "#07120a",
-          highlight: "#1ed760",
-          divider: "#23422e"
+          bg: "#0f1411",
+          surface: "#17201a",
+          border: "rgba(255, 255, 255, 0.09)",
+          accent: "#22c55e",
+          accentHover: "#16a34a",
+          accentText: "#07130b",
+          muted: "#a1aba5",
+          text: "#f3f7f4"
         },
         offers: [
           {
             match: "spotify",
             brand: "Spotify Premium Student",
-            offer: "Premium for ₹69/month (50% Off)",
-            savings: "₹720/yr",
-            proof: "College ID Card / Fee Receipt (SheerID)",
+            price: "₹69/mo",
+            savings: "Save ₹720/yr",
+            proof: "College ID Card or Fee Receipt (SheerID)",
             url: "https://www.spotify.com/in-en/student/",
             steps: [
-              "1. Open Spotify Student page.",
-              "2. Verify college enrollment in SheerID.",
-              "3. Activate ₹69/month student plan."
+              "1. Open Spotify's student discount page.",
+              "2. Select your college in SheerID and upload your ID or fee receipt.",
+              "3. Complete checkout at ₹69/month."
             ]
           },
           {
             match: "apple",
             brand: "Apple Music Student (+ TV+)",
-            offer: "₹59/mo + Free Apple TV+ included",
-            savings: "₹1,600/yr",
-            proof: "UNiDAYS Student Portal",
+            price: "₹59/mo",
+            savings: "Save ₹1,600/yr",
+            proof: "UNiDAYS student verification",
             url: "https://www.myunidays.com/IN/en-IN",
             steps: [
-              "1. Verify student email/ID on UNiDAYS.",
-              "2. Select Student subscription in Apple Music.",
-              "3. Enjoy Apple Music + Apple TV+ bundle."
+              "1. Verify your student status on UNiDAYS.",
+              "2. Choose the Student plan in Apple Music.",
+              "3. Get Apple Music with complimentary Apple TV+."
             ]
           },
           {
             match: "youtube",
             brand: "YouTube Music + YT Premium",
-            offer: "Ad-free Music & Videos at ₹89/mo",
-            savings: "₹720/yr",
+            price: "₹89/mo",
+            savings: "Save ₹720/yr",
             proof: "Dated College ID Card (SheerID)",
             url: "https://www.youtube.com/premium/student",
             steps: [
-              "1. Open YouTube Student membership page.",
-              "2. Upload dated college ID via SheerID.",
-              "3. Activate ₹89/month student billing."
+              "1. Open YouTube Student membership.",
+              "2. Verify your college ID through SheerID.",
+              "3. Activate ad-free music and video at ₹89/month."
+            ]
+          }
+        ]
+      },
+      {
+        id: "devtools",
+        label: "Study & Dev Tools",
+        matches: ["github", "notion", "figma", "jetbrains", "canva"],
+        theme: {
+          bg: "#101318",
+          surface: "#181d26",
+          border: "rgba(255, 255, 255, 0.09)",
+          accent: "#38bdf8",
+          accentHover: "#0ea5e9",
+          accentText: "#07121c",
+          muted: "#9aa6b5",
+          text: "#f1f5f9"
+        },
+        offers: [
+          {
+            match: "github",
+            brand: "GitHub Student Developer Pack",
+            price: "Free",
+            savings: "Save ₹18,000/yr",
+            proof: "Dated College ID Card or College Email",
+            url: "https://education.github.com/pack",
+            steps: [
+              "1. Open GitHub Education Pack.",
+              "2. Upload a clear photo of your dated college ID.",
+              "3. Unlock developer tools once approved."
+            ]
+          },
+          {
+            match: "notion",
+            brand: "Notion Education Plus",
+            price: "Free",
+            savings: "Save ₹8,000/yr",
+            proof: "Official College Email",
+            url: "https://www.notion.so/product/notion-for-education",
+            steps: [
+              "1. Sign in to Notion using your college email.",
+              "2. Open Settings and go to Upgrade.",
+              "3. Claim the free student workspace plan."
+            ]
+          },
+          {
+            match: "figma",
+            brand: "Figma Education Plan",
+            price: "Free",
+            savings: "Save ₹10,000/yr",
+            proof: "College name & graduation year",
+            url: "https://www.figma.com/education/",
+            steps: [
+              "1. Open Figma Education verification.",
+              "2. Enter your school details and graduation year.",
+              "3. Get free student access for class projects."
             ]
           }
         ]
       }
     ]
   };
+
+  function ensureFontLoaded() {
+    if (document.getElementById("perq-space-grotesk-font")) return;
+    const link = document.createElement("link");
+    link.id = "perq-space-grotesk-font";
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap";
+    document.head.appendChild(link);
+  }
 
   function getSiteKey(hostname) {
     return hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
@@ -173,11 +236,11 @@
       });
       if (!response.ok) throw new Error("Failed to fetch remote config");
       const remoteData = await response.json();
-      if (remoteData && Array.isArray(remoteData.categories)) {
+      if (remoteData && Array.isArray(remoteData.categories) && remoteData.categories.length > 0) {
         return remoteData;
       }
     } catch (e) {
-      // Fall back to bundled rules offline
+      // Fall back to bundled rules when offline
     }
     return FALLBACK_CONFIG;
   }
@@ -210,134 +273,198 @@
     const config = await loadConfig();
     if (dismissedForSession || document.getElementById("perq-floating-banner")) return;
 
+    ensureFontLoaded();
+
     const { category, activeIndex: initialIndex } = resolveCategory(config, hostname);
     let currentIndex = initialIndex;
-    const t = category.theme;
+    let showSteps = false;
+    let showAlternatives = false;
+
+    const baseTheme = category.theme || {};
+    const t = {
+      bg: baseTheme.bg || "#111318",
+      surface: baseTheme.surface || "#181c24",
+      border: "rgba(255, 255, 255, 0.09)",
+      accent: baseTheme.border || baseTheme.accent || "#38bdf8",
+      accentText: baseTheme.accentText || "#07121c",
+      muted: "#9ca3af",
+      text: "#f4f4f6"
+    };
 
     const banner = document.createElement("div");
     banner.id = "perq-floating-banner";
     document.body.appendChild(banner);
 
     function drawCard() {
-      const perkInfo = category.offers[currentIndex];
-      const chipsHtml = category.offers
+      const offerItem = category.offers[currentIndex];
+      const priceLabel = offerItem.price || offerItem.offer || "Student discount";
+      const savingsLabel = offerItem.savings || "Student savings";
+
+      const altListHtml = category.offers
         .map((item, idx) => {
-          const isSelected = idx === currentIndex;
-          const shortName = item.brand.split(" ")[0];
+          const active = idx === currentIndex;
           return `
-            <button data-offer-idx="${idx}" class="perq-alt-chip" style="
-              background: ${isSelected ? t.accentStart : t.secondaryBtn};
-              color: ${isSelected ? t.accentText : "#e4e4e7"};
-              border: 1px solid ${isSelected ? t.accentStart : t.divider};
-              border-radius: 999px;
-              padding: 4px 10px;
-              font-size: 11px;
-              font-weight: 700;
+            <button type="button" data-offer-idx="${idx}" class="perq-alt-row" style="
+              width: 100%;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              padding: 8px 10px;
+              border-radius: 8px;
+              border: 1px solid ${active ? t.accent : "rgba(255,255,255,0.06)"};
+              background: ${active ? t.surface : "transparent"};
+              color: ${t.text};
+              font-family: 'Space Grotesk', sans-serif;
+              font-size: 12.5px;
+              font-weight: ${active ? "500" : "400"};
               cursor: pointer;
-              white-space: nowrap;
-            ">${shortName}</button>
+              text-align: left;
+            ">
+              <span>${item.brand}</span>
+              <span style="font-weight: 700; color: ${t.accent}; white-space: nowrap;">${item.savings || ""}</span>
+            </button>
           `;
         })
         .join("");
 
+      const stepsList = Array.isArray(offerItem.steps) ? offerItem.steps : [];
+
       banner.innerHTML = `
         <div style="
           position: fixed;
-          top: 20px;
+          bottom: 20px;
           right: 20px;
-          width: 350px;
+          width: 320px;
           background: ${t.bg};
-          color: #ffffff;
+          color: ${t.text};
           border: 1px solid ${t.border};
-          border-radius: 16px;
+          border-radius: 14px;
           padding: 16px;
-          box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-          font-family: 'Inter', -apple-system, sans-serif;
+          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+          font-family: 'Space Grotesk', sans-serif;
+          font-weight: 400;
           z-index: 2147483647;
-          animation: perqSlideIn 0.3s ease-out;
+          animation: perqFadeUp 0.22s ease-out;
         ">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="background:linear-gradient(135deg,${t.accentStart},${t.accentEnd}); color:${t.accentText}; font-weight:800; font-size:10.5px; padding:3px 9px; border-radius:999px; letter-spacing:0.4px; text-transform:uppercase;">${category.label}</span>
-            <button id="perq-close-btn" title="Dismiss" style="background:none; border:none; color:#a1a1aa; font-size:16px; cursor:pointer;">✕</button>
-          </div>
-
-          <div style="font-size:15.5px; font-weight:700; margin-bottom:4px;">${perkInfo.brand}</div>
-          <div style="font-size:13px; color:#d4d4d8; margin-bottom:10px;">${perkInfo.offer}</div>
-
-          <div style="background:${t.surface}; border-radius:10px; padding:8px 10px; font-size:11.5px; color:#e4e4e7; margin-bottom:10px;">
-            <div><strong>Est. Savings:</strong> <span style="color:${t.highlight};">${perkInfo.savings}</span></div>
-            <div style="margin-top:3px;"><strong>Proof Needed:</strong> ${perkInfo.proof}</div>
-          </div>
-
-          <div style="margin-bottom:11px;">
-            <div style="font-size:10.5px; color:#a1a1aa; margin-bottom:5px; font-weight:600;">Compare similar student perks (${category.offers.length}):</div>
-            <div style="display:flex; flex-wrap:wrap; gap:5px;">
-              ${chipsHtml}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:7px;">
+              <span style="font-weight:700; font-size:14px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
+              <span style="font-weight:400; font-size:12px; color:${t.muted};">· ${category.label}</span>
             </div>
-          </div>
-
-          <div style="display:flex; gap:8px;">
-            <button id="perq-steps-btn" style="
-              flex:1;
-              background:${t.secondaryBtn};
-              color:#fff;
+            <button type="button" id="perq-close-btn" aria-label="Close" style="
+              background:none;
               border:none;
-              border-radius:10px;
-              padding:9px 10px;
-              font-size:12px;
-              font-weight:600;
+              color:${t.muted};
+              font-size:16px;
+              line-height:1;
+              padding:2px 4px;
               cursor:pointer;
-            ">How to Verify</button>
-            <a href="${perkInfo.url}" target="_blank" rel="noopener noreferrer" style="
-              flex:1.2;
-              display:block;
-              text-align:center;
-              text-decoration:none;
-              background:linear-gradient(135deg,${t.accentStart},${t.accentEnd});
-              color:${t.accentText};
-              border-radius:10px;
-              padding:9px 10px;
-              font-size:12px;
-              font-weight:800;
-            ">Claim Offer →</a>
+            ">×</button>
           </div>
 
-          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
-            <button id="perq-already-btn" style="
+          <div style="font-weight:500; font-size:15px; line-height:1.35; color:${t.text}; margin-bottom:4px;">
+            ${offerItem.brand}
+          </div>
+
+          <div style="font-size:13px; font-weight:400; color:${t.muted}; margin-bottom:14px;">
+            ${priceLabel} · <strong style="font-weight:700; color:${t.text};">${savingsLabel}</strong>
+          </div>
+
+          <a href="${offerItem.url}" target="_blank" rel="noopener noreferrer" style="
+            display:block;
+            width:100%;
+            text-align:center;
+            text-decoration:none;
+            background:${t.accent};
+            color:${t.accentText};
+            border-radius:9px;
+            padding:10px 14px;
+            font-family:'Space Grotesk', sans-serif;
+            font-size:13.5px;
+            font-weight:500;
+            margin-bottom:10px;
+          ">Claim student offer</a>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+            <button type="button" id="perq-toggle-steps" style="
               background:none;
               border:none;
               padding:0;
-              color:#a1a1aa;
-              font-size:11px;
-              text-decoration:underline;
+              color:${t.muted};
+              font-family:'Space Grotesk', sans-serif;
+              font-size:12px;
+              font-weight:400;
               cursor:pointer;
-            ">Already have these perks</button>
-            <span style="font-size:10.5px; color:#71717a;">Mute for this site</span>
+            ">${showSteps ? "Hide steps" : "How to verify"}</button>
+
+            <button type="button" id="perq-toggle-alts" style="
+              background:none;
+              border:none;
+              padding:0;
+              color:${t.muted};
+              font-family:'Space Grotesk', sans-serif;
+              font-size:12px;
+              font-weight:400;
+              cursor:pointer;
+            ">${showAlternatives ? "Hide similar" : `Similar (\${category.offers.length})`}</button>
+
+            <button type="button" id="perq-already-btn" style="
+              background:none;
+              border:none;
+              padding:0;
+              color:${t.muted};
+              font-family:'Space Grotesk', sans-serif;
+              font-size:12px;
+              font-weight:400;
+              cursor:pointer;
+            ">Already have it</button>
           </div>
 
-          <div id="perq-steps-box" style="
-            display:none;
-            margin-top:10px;
-            padding-top:10px;
-            border-top:1px dashed ${t.divider};
-            font-size:11.5px;
-            line-height:1.5;
-            color:#e4e4e7;
-          ">
-            ${perkInfo.steps.join("<br/>")}
-          </div>
+          ${showSteps ? `
+            <div style="
+              margin-top:12px;
+              padding-top:12px;
+              border-top:1px solid \${t.border};
+              font-size:12.5px;
+              line-height:1.55;
+              color:\${t.text};
+            ">
+              <div style="font-weight:600; font-size:12px; margin-bottom:6px; color:\${t.text};">
+                Proof: <span style="font-weight:400; color:${t.muted};">${offerItem.proof || "College ID"}</span>
+              </div>
+              <div style="color:\${t.muted}; font-weight:400;">
+                \${stepsList.join("<br/>")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${showAlternatives ? `
+            <div style="
+              margin-top:12px;
+              padding-top:12px;
+              border-top:1px solid \${t.border};
+            ">
+              <div style="font-weight:600; font-size:12px; margin-bottom:8px; color:\${t.text};">
+                More in \${category.label}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                \${altListHtml}
+              </div>
+            </div>
+          ` : ""}
         </div>
         <style>
-          @keyframes perqSlideIn {
-            from { opacity: 0; transform: translateY(-14px); }
+          @keyframes perqFadeUp {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
           }
         </style>
       `;
 
-      banner.querySelectorAll(".perq-alt-chip").forEach((chip) => {
-        chip.onclick = () => {
-          currentIndex = Number(chip.getAttribute("data-offer-idx"));
+      banner.querySelectorAll(".perq-alt-row").forEach((btn) => {
+        btn.onclick = () => {
+          currentIndex = Number(btn.getAttribute("data-offer-idx"));
           drawCard();
         };
       });
@@ -352,15 +479,22 @@
         });
       };
 
+      document.getElementById("perq-toggle-steps").onclick = () => {
+        showSteps = !showSteps;
+        if (showSteps) showAlternatives = false;
+        drawCard();
+      };
+
+      document.getElementById("perq-toggle-alts").onclick = () => {
+        showAlternatives = !showAlternatives;
+        if (showAlternatives) showSteps = false;
+        drawCard();
+      };
+
       document.getElementById("perq-already-btn").onclick = async () => {
         dismissedForSession = true;
         banner.remove();
         await saveSiteState(siteKey, { claimed: true });
-      };
-
-      document.getElementById("perq-steps-btn").onclick = () => {
-        const box = document.getElementById("perq-steps-box");
-        box.style.display = box.style.display === "block" ? "none" : "block";
       };
     }
 
