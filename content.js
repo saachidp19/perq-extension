@@ -1,7 +1,5 @@
 (function () {
   const REMOTE_CONFIG_URL = "https://saachidp19.github.io/perq-extension/perks.json";
-  const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
-  let dismissedForSession = false;
   let lastUrl = window.location.href;
 
   const FALLBACK_CONFIG = {
@@ -10,16 +8,7 @@
         id: "video",
         label: "Streaming",
         matches: ["youtube", "primevideo", "netflix", "hotstar", "jiocinema"],
-        theme: {
-          bg: "#121011",
-          surface: "#1b1718",
-          border: "rgba(255, 255, 255, 0.09)",
-          accent: "#ef4444",
-          accentHover: "#dc2626",
-          accentText: "#ffffff",
-          muted: "#a1a1aa",
-          text: "#f4f4f5"
-        },
+        theme: { bg: "#121011", surface: "#1b1718", accent: "#ef4444", accentText: "#ffffff" },
         offers: [
           {
             match: "youtube",
@@ -66,16 +55,7 @@
         id: "music",
         label: "Music",
         matches: ["spotify", "jiosaavn", "gaana", "wynk", "audible"],
-        theme: {
-          bg: "#0f1411",
-          surface: "#17201a",
-          border: "rgba(255, 255, 255, 0.09)",
-          accent: "#22c55e",
-          accentHover: "#16a34a",
-          accentText: "#07130b",
-          muted: "#a1aba5",
-          text: "#f3f7f4"
-        },
+        theme: { bg: "#0f1411", surface: "#17201a", accent: "#22c55e", accentText: "#07130b" },
         offers: [
           {
             match: "spotify",
@@ -122,16 +102,7 @@
         id: "devtools",
         label: "Study & Dev Tools",
         matches: ["github", "notion", "figma", "jetbrains", "canva"],
-        theme: {
-          bg: "#101318",
-          surface: "#181d26",
-          border: "rgba(255, 255, 255, 0.09)",
-          accent: "#38bdf8",
-          accentHover: "#0ea5e9",
-          accentText: "#07121c",
-          muted: "#9aa6b5",
-          text: "#f1f5f9"
-        },
+        theme: { bg: "#101318", surface: "#181d26", accent: "#38bdf8", accentText: "#07121c" },
         offers: [
           {
             match: "github",
@@ -173,12 +144,59 @@
             ]
           }
         ]
+      },
+      {
+        id: "lifestyle",
+        label: "Tech & Lifestyle",
+        matches: ["apple", "samsung", "myunidays", "studentbeans", "lenovo"],
+        theme: { bg: "#111317", surface: "#191c22", accent: "#a5b4fc", accentText: "#0b0d17" },
+        offers: [
+          {
+            match: "apple",
+            brand: "Apple Education Store India",
+            price: "Up to 10% off",
+            savings: "Save ₹10,000+",
+            proof: "UNiDAYS student verification",
+            url: "https://www.apple.com/in-edu/store",
+            steps: [
+              "1. Visit the Apple Education Store India.",
+              "2. Verify student status via UNiDAYS.",
+              "3. Shop Mac and iPad at student pricing."
+            ]
+          },
+          {
+            match: "samsung",
+            brand: "Samsung Student Advantage",
+            price: "Up to 30% off",
+            savings: "Save ₹8,000+",
+            proof: "College Email or Student ID",
+            url: "https://www.samsung.com/in/multistore/corporate/prelogin/",
+            steps: [
+              "1. Open Samsung Student Advantage portal.",
+              "2. Sign in with your college email or upload ID.",
+              "3. Unlock student pricing on Galaxy devices."
+            ]
+          },
+          {
+            match: "myunidays",
+            brand: "UNiDAYS Campus Perks",
+            price: "Free membership",
+            savings: "Save ₹5,000+/yr",
+            proof: "College Email or Dated ID Card",
+            url: "https://www.myunidays.com/IN/en-IN",
+            steps: [
+              "1. Create a free UNiDAYS account.",
+              "2. Verify your university enrollment.",
+              "3. Browse tech, fashion, and lifestyle codes."
+            ]
+          }
+        ]
       }
     ]
   };
 
   function ensureFontLoaded() {
-    if (document.getElementById("perq-space-grotesk-font")) return;
+    if (!document.head || document.getElementById("perq-space-grotesk-font")) return;
     const link = document.createElement("link");
     link.id = "perq-space-grotesk-font";
     link.rel = "stylesheet";
@@ -192,41 +210,37 @@
 
   function getSiteState(siteKey) {
     return new Promise((resolve) => {
-      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
-        chrome.storage.local.get(["perqSitePrefs"], (res) => {
-          const prefs = res.perqSitePrefs || {};
-          resolve(prefs[siteKey] || { claimed: false, dismissCount: 0, snoozeUntil: 0 });
-        });
-      } else {
-        resolve({ claimed: false, dismissCount: 0, snoozeUntil: 0 });
+      try {
+        if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+          chrome.storage.local.get(["perqSitePrefs"], (res) => {
+            const prefs = (res && res.perqSitePrefs) || {};
+            resolve(prefs[siteKey] || { claimed: false });
+          });
+        } else {
+          resolve({ claimed: false });
+        }
+      } catch (e) {
+        resolve({ claimed: false });
       }
     });
   }
 
   function saveSiteState(siteKey, patch) {
     return new Promise((resolve) => {
-      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
-        chrome.storage.local.get(["perqSitePrefs"], (res) => {
-          const prefs = res.perqSitePrefs || {};
-          prefs[siteKey] = { ...(prefs[siteKey] || {}), ...patch };
-          chrome.storage.local.set({ perqSitePrefs: prefs }, resolve);
-        });
-      } else {
+      try {
+        if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+          chrome.storage.local.get(["perqSitePrefs"], (res) => {
+            const prefs = (res && res.perqSitePrefs) || {};
+            prefs[siteKey] = { ...(prefs[siteKey] || {}), ...patch };
+            chrome.storage.local.set({ perqSitePrefs: prefs }, resolve);
+          });
+        } else {
+          resolve();
+        }
+      } catch (e) {
         resolve();
       }
     });
-  }
-
-  function isAlreadySubscribedPage(hostname) {
-    const bodyText = (document.body?.innerText || "").slice(0, 4000).toLowerCase();
-    if (hostname.includes("youtube")) {
-      if (document.querySelector("ytd-topbar-logo-renderer[is-premium]")) return true;
-      if (bodyText.includes("manage membership") || bodyText.includes("student membership active")) return true;
-    }
-    if (hostname.includes("spotify")) {
-      if (bodyText.includes("premium student") && bodyText.includes("your plan")) return true;
-    }
-    return false;
   }
 
   async function loadConfig() {
@@ -234,13 +248,18 @@
       const response = await fetch(`${REMOTE_CONFIG_URL}?t=${Math.floor(Date.now() / 60000)}`, {
         cache: "no-store"
       });
-      if (!response.ok) throw new Error("Failed to fetch remote config");
+      if (!response.ok) throw new Error("Fetch failed");
       const remoteData = await response.json();
-      if (remoteData && Array.isArray(remoteData.categories) && remoteData.categories.length > 0) {
+      if (
+        remoteData &&
+        Array.isArray(remoteData.categories) &&
+        remoteData.categories.length > 0 &&
+        Array.isArray(remoteData.categories[0].offers)
+      ) {
         return remoteData;
       }
     } catch (e) {
-      // Fall back to bundled rules when offline
+      // Fallback to local config
     }
     return FALLBACK_CONFIG;
   }
@@ -248,7 +267,8 @@
   function resolveCategory(config, hostname) {
     const categories = config.categories || FALLBACK_CONFIG.categories;
     const matchedCat =
-      categories.find((cat) => cat.matches.some((m) => hostname.includes(m))) || categories[0];
+      categories.find((cat) => Array.isArray(cat.matches) && cat.matches.some((m) => hostname.includes(m))) ||
+      categories[0];
 
     const primaryIndex = Math.max(
       0,
@@ -259,7 +279,7 @@
   }
 
   async function renderBanner() {
-    if (dismissedForSession) return;
+    if (!document.body) return;
     if (document.getElementById("perq-floating-banner")) return;
 
     const hostname = window.location.hostname;
@@ -267,27 +287,29 @@
     const state = await getSiteState(siteKey);
 
     if (state.claimed) return;
-    if (state.snoozeUntil && Date.now() < state.snoozeUntil) return;
-    if (isAlreadySubscribedPage(hostname)) return;
 
     const config = await loadConfig();
-    if (dismissedForSession || document.getElementById("perq-floating-banner")) return;
+    if (!document.body || document.getElementById("perq-floating-banner")) return;
 
     ensureFontLoaded();
 
-    const { category, activeIndex: initialIndex } = resolveCategory(config, hostname);
-    let currentIndex = initialIndex;
+    const { category, activeIndex: primaryIndex } = resolveCategory(config, hostname);
+    const primaryOffer = category.offers[primaryIndex];
+    const similarOffers = category.offers.filter((_, idx) => idx !== primaryIndex);
+
+    let selectedOffer = primaryOffer;
     let showSteps = false;
     let showAlternatives = false;
+    let isMinimized = false;
 
     const baseTheme = category.theme || {};
     const t = {
       bg: baseTheme.bg || "#111318",
       surface: baseTheme.surface || "#181c24",
-      border: "rgba(255, 255, 255, 0.09)",
+      border: "rgba(255, 255, 255, 0.11)",
       accent: baseTheme.border || baseTheme.accent || "#38bdf8",
       accentText: baseTheme.accentText || "#07121c",
-      muted: "#9ca3af",
+      muted: "#a1a8b3",
       text: "#f4f4f6"
     };
 
@@ -296,27 +318,58 @@
     document.body.appendChild(banner);
 
     function drawCard() {
-      const offerItem = category.offers[currentIndex];
-      const priceLabel = offerItem.price || offerItem.offer || "Student discount";
-      const savingsLabel = offerItem.savings || "Student savings";
+      if (isMinimized) {
+        banner.innerHTML = `
+          <button type="button" id="perq-reopen-pill" style="
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: ${t.bg};
+            color: ${t.text};
+            border: 1px solid ${t.border};
+            border-radius: 999px;
+            padding: 9px 15px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            z-index: 2147483647;
+          ">
+            <span style="width:8px; height:8px; border-radius:50%; background:${t.accent};"></span>
+            <span style="font-weight:700; letter-spacing:-0.02em;">Perq</span>
+            <span style="font-weight:700; color:${t.accent};">${primaryOffer.savings || ""}</span>
+          </button>
+        `;
+        document.getElementById("perq-reopen-pill").onclick = () => {
+          isMinimized = false;
+          drawCard();
+        };
+        return;
+      }
 
-      const altListHtml = category.offers
+      const priceLabel = selectedOffer.price || selectedOffer.offer || "Student discount";
+      const savingsLabel = selectedOffer.savings || "Student savings";
+
+      const altListHtml = similarOffers
         .map((item, idx) => {
-          const active = idx === currentIndex;
+          const active = item.brand === selectedOffer.brand;
           return `
-            <button type="button" data-offer-idx="${idx}" class="perq-alt-row" style="
+            <button type="button" data-sim-idx="${idx}" class="perq-alt-row" style="
               width: 100%;
               display: flex;
               justify-content: space-between;
               align-items: center;
-              gap: 8px;
-              padding: 8px 10px;
-              border-radius: 8px;
-              border: 1px solid ${active ? t.accent : "rgba(255,255,255,0.06)"};
+              gap: 12px;
+              padding: 11px 13px;
+              border-radius: 10px;
+              border: 1px solid ${active ? t.accent : "rgba(255,255,255,0.08)"};
               background: ${active ? t.surface : "transparent"};
               color: ${t.text};
               font-family: 'Space Grotesk', sans-serif;
-              font-size: 12.5px;
+              font-size: 13.5px;
               font-weight: ${active ? "500" : "400"};
               cursor: pointer;
               text-align: left;
@@ -328,94 +381,98 @@
         })
         .join("");
 
-      const stepsList = Array.isArray(offerItem.steps) ? offerItem.steps : [];
+      const stepsList = Array.isArray(selectedOffer.steps) ? selectedOffer.steps : [];
 
       banner.innerHTML = `
         <div style="
           position: fixed;
-          bottom: 20px;
-          right: 20px;
-          width: 320px;
+          top: 24px;
+          right: 24px;
+          width: 372px;
+          max-width: calc(100vw - 32px);
           background: ${t.bg};
           color: ${t.text};
           border: 1px solid ${t.border};
-          border-radius: 14px;
-          padding: 16px;
-          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+          border-radius: 16px;
+          padding: 22px;
+          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
           font-family: 'Space Grotesk', sans-serif;
           font-weight: 400;
           z-index: 2147483647;
-          animation: perqFadeUp 0.22s ease-out;
+          box-sizing: border-box;
         ">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <div style="display:flex; align-items:center; gap:7px;">
-              <span style="font-weight:700; font-size:14px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
-              <span style="font-weight:400; font-size:12px; color:${t.muted};">· ${category.label}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
+              <span style="font-weight:400; font-size:13px; color:${t.muted};">· ${category.label}</span>
             </div>
-            <button type="button" id="perq-close-btn" aria-label="Close" style="
+            <button type="button" id="perq-close-btn" aria-label="Minimize" title="Minimize" style="
               background:none;
               border:none;
               color:${t.muted};
-              font-size:16px;
+              font-size:20px;
               line-height:1;
-              padding:2px 4px;
+              padding:2px 6px;
               cursor:pointer;
             ">×</button>
           </div>
 
-          <div style="font-weight:500; font-size:15px; line-height:1.35; color:${t.text}; margin-bottom:4px;">
-            ${offerItem.brand}
+          <div style="font-weight:500; font-size:18px; line-height:1.35; color:${t.text}; margin-bottom:6px;">
+            ${selectedOffer.brand}
           </div>
 
-          <div style="font-size:13px; font-weight:400; color:${t.muted}; margin-bottom:14px;">
+          <div style="font-size:14.5px; font-weight:400; color:${t.muted}; margin-bottom:18px;">
             ${priceLabel} · <strong style="font-weight:700; color:${t.text};">${savingsLabel}</strong>
           </div>
 
-          <a href="${offerItem.url}" target="_blank" rel="noopener noreferrer" style="
+          <a href="${selectedOffer.url}" target="_blank" rel="noopener noreferrer" style="
             display:block;
             width:100%;
+            box-sizing:border-box;
             text-align:center;
             text-decoration:none;
             background:${t.accent};
             color:${t.accentText};
-            border-radius:9px;
-            padding:10px 14px;
+            border-radius:11px;
+            padding:13px 16px;
             font-family:'Space Grotesk', sans-serif;
-            font-size:13.5px;
+            font-size:15px;
             font-weight:500;
-            margin-bottom:10px;
+            margin-bottom:14px;
           ">Claim student offer</a>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <button type="button" id="perq-toggle-steps" style="
               background:none;
               border:none;
-              padding:0;
+              padding:2px 0;
               color:${t.muted};
               font-family:'Space Grotesk', sans-serif;
-              font-size:12px;
+              font-size:13px;
               font-weight:400;
               cursor:pointer;
             ">${showSteps ? "Hide steps" : "How to verify"}</button>
 
-            <button type="button" id="perq-toggle-alts" style="
-              background:none;
-              border:none;
-              padding:0;
-              color:${t.muted};
-              font-family:'Space Grotesk', sans-serif;
-              font-size:12px;
-              font-weight:400;
-              cursor:pointer;
-            ">${showAlternatives ? "Hide similar" : `Similar (\${category.offers.length})`}</button>
+            ${similarOffers.length > 0 ? `
+              <button type="button" id="perq-toggle-alts" style="
+                background:none;
+                border:none;
+                padding:2px 0;
+                color:${t.muted};
+                font-family:'Space Grotesk', sans-serif;
+                font-size:13px;
+                font-weight:400;
+                cursor:pointer;
+              ">${showAlternatives ? "Back to main" : `Similar (${similarOffers.length})`}</button>
+            ` : ""}
 
             <button type="button" id="perq-already-btn" style="
               background:none;
               border:none;
-              padding:0;
+              padding:2px 0;
               color:${t.muted};
               font-family:'Space Grotesk', sans-serif;
-              font-size:12px;
+              font-size:13px;
               font-weight:400;
               cursor:pointer;
             ">Already have it</button>
@@ -423,60 +480,69 @@
 
           ${showSteps ? `
             <div style="
-              margin-top:12px;
-              padding-top:12px;
-              border-top:1px solid \${t.border};
-              font-size:12.5px;
-              line-height:1.55;
-              color:\${t.text};
+              margin-top:15px;
+              padding-top:15px;
+              border-top:1px solid ${t.border};
+              font-size:13.5px;
+              line-height:1.6;
+              color:${t.text};
             ">
-              <div style="font-weight:600; font-size:12px; margin-bottom:6px; color:\${t.text};">
-                Proof: <span style="font-weight:400; color:${t.muted};">${offerItem.proof || "College ID"}</span>
+              <div style="font-weight:600; font-size:13px; margin-bottom:8px; color:${t.text};">
+                Proof: <span style="font-weight:400; color:${t.muted};">${selectedOffer.proof || "College ID"}</span>
               </div>
-              <div style="color:\${t.muted}; font-weight:400;">
-                \${stepsList.join("<br/>")}
+              <div style="color:${t.muted}; font-weight:400;">
+                ${stepsList.join("<br/>")}
               </div>
             </div>
           ` : ""}
 
           ${showAlternatives ? `
             <div style="
-              margin-top:12px;
-              padding-top:12px;
-              border-top:1px solid \${t.border};
+              margin-top:15px;
+              padding-top:15px;
+              border-top:1px solid ${t.border};
             ">
-              <div style="font-weight:600; font-size:12px; margin-bottom:8px; color:\${t.text};">
-                More in \${category.label}
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-weight:600; font-size:13px; color:${t.text};">Other ${category.label} options</span>
+                <button type="button" id="perq-reset-main" style="
+                  background:none;
+                  border:none;
+                  padding:0;
+                  font-family:'Space Grotesk', sans-serif;
+                  font-size:12.5px;
+                  color:${t.accent};
+                  cursor:pointer;
+                ">Reset to ${primaryOffer.brand.split(" ")[0]}</button>
               </div>
-              <div style="display:flex; flex-direction:column; gap:6px;">
-                \${altListHtml}
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${altListHtml}
               </div>
             </div>
           ` : ""}
         </div>
-        <style>
-          @keyframes perqFadeUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-        </style>
       `;
 
       banner.querySelectorAll(".perq-alt-row").forEach((btn) => {
         btn.onclick = () => {
-          currentIndex = Number(btn.getAttribute("data-offer-idx"));
-          drawCard();
+          const picked = similarOffers[Number(btn.getAttribute("data-sim-idx"))];
+          if (picked) {
+            selectedOffer = picked;
+            drawCard();
+          }
         };
       });
 
-      document.getElementById("perq-close-btn").onclick = async () => {
-        dismissedForSession = true;
-        banner.remove();
-        const nextCount = (state.dismissCount || 0) + 1;
-        await saveSiteState(siteKey, {
-          dismissCount: nextCount,
-          snoozeUntil: nextCount >= 2 ? Date.now() + COOLDOWN_MS : 0
-        });
+      const resetBtn = document.getElementById("perq-reset-main");
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          selectedOffer = primaryOffer;
+          drawCard();
+        };
+      }
+
+      document.getElementById("perq-close-btn").onclick = () => {
+        isMinimized = true;
+        drawCard();
       };
 
       document.getElementById("perq-toggle-steps").onclick = () => {
@@ -485,14 +551,16 @@
         drawCard();
       };
 
-      document.getElementById("perq-toggle-alts").onclick = () => {
-        showAlternatives = !showAlternatives;
-        if (showAlternatives) showSteps = false;
-        drawCard();
-      };
+      const altsBtn = document.getElementById("perq-toggle-alts");
+      if (altsBtn) {
+        altsBtn.onclick = () => {
+          showAlternatives = !showAlternatives;
+          if (showAlternatives) showSteps = false;
+          drawCard();
+        };
+      }
 
       document.getElementById("perq-already-btn").onclick = async () => {
-        dismissedForSession = true;
         banner.remove();
         await saveSiteState(siteKey, { claimed: true });
       };
@@ -501,7 +569,11 @@
     drawCard();
   }
 
-  renderBanner();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderBanner);
+  } else {
+    renderBanner();
+  }
 
   setInterval(() => {
     if (window.location.href !== lastUrl) {

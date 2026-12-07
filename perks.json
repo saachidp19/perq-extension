@@ -1,325 +1,210 @@
 {
+  "version": "2.1.0",
   "categories": [
     {
       "id": "video",
-      "label": "Streaming & Video Perks",
+      "label": "Streaming",
       "matches": ["youtube", "primevideo", "netflix", "hotstar", "jiocinema"],
       "theme": {
-        "bg": "#140909",
-        "surface": "#241010",
-        "secondaryBtn": "#331616",
-        "border": "#ff0033",
-        "accentStart": "#ff2e4c",
-        "accentEnd": "#cc0022",
-        "accentText": "#ffffff",
-        "highlight": "#ff4d67",
-        "divider": "#451c1c"
+        "bg": "#121011",
+        "surface": "#1b1718",
+        "accent": "#ef4444",
+        "accentText": "#ffffff"
       },
       "offers": [
         {
           "match": "youtube",
           "brand": "YouTube Premium Student",
-          "offer": "Ad-free YouTube + YT Music at ₹89/mo",
-          "savings": "₹720/yr",
+          "price": "₹89/mo",
+          "savings": "Save ₹720/yr",
           "proof": "Dated College ID Card (SheerID)",
           "url": "https://www.youtube.com/premium/student",
           "steps": [
-            "1. Open YouTube Student & click Try It Free.",
-            "2. Verify college enrollment via SheerID with your ID card.",
-            "3. Activate ₹89/month student billing."
+            "1. Open YouTube Student and select the student plan.",
+            "2. Upload a clear photo of your dated college ID via SheerID.",
+            "3. Confirm your student billing (renewed yearly)."
           ]
         },
         {
           "match": "primevideo",
           "brand": "Prime Youth Offer (18–24)",
-          "offer": "50% Cashback on Prime Video & Shopping",
-          "savings": "₹750/yr",
-          "proof": "Age Verification (18–24 ID)",
+          "price": "50% cashback",
+          "savings": "Save ₹750/yr",
+          "proof": "ID & selfie age check (18–24)",
           "url": "https://www.amazon.in/amazonprime",
           "steps": [
-            "1. Join Prime at full price & open Youth Offer page.",
-            "2. Upload ID + selfie to verify age 18–24.",
-            "3. Receive 50% cashback to Amazon Pay."
+            "1. Open the Prime Youth Offer page.",
+            "2. Complete quick age verification (18–24).",
+            "3. Receive eligible cashback on your membership."
           ]
         },
         {
           "match": "apple",
-          "brand": "Apple Music + Free Apple TV+",
-          "offer": "₹59/mo Music + complimentary Apple TV+",
-          "savings": "₹1,600/yr",
-          "proof": "UNiDAYS Student Verification",
+          "brand": "Apple Music + Apple TV+",
+          "price": "₹59/mo",
+          "savings": "Save ₹1,600/yr",
+          "proof": "UNiDAYS student verification",
           "url": "https://music.apple.com/in/browse",
           "steps": [
-            "1. Choose Student Plan in Apple Music.",
-            "2. Verify student status via UNiDAYS.",
-            "3. Unlock Apple TV+ for free automatically."
-          ]
-        },
-        {
-          "match": "spotify",
-          "brand": "Spotify Premium Student",
-          "offer": "Ad-free Music & Podcasts at ₹69/mo",
-          "savings": "₹720/yr",
-          "proof": "College ID / Fee Receipt (SheerID)",
-          "url": "https://www.spotify.com/in-en/student/",
-          "steps": [
-            "1. Go to Spotify Student page.",
-            "2. Verify college enrollment in SheerID.",
-            "3. Complete checkout at ₹69/month."
+            "1. Pick the Student plan in Apple Music.",
+            "2. Verify through UNiDAYS with your college details.",
+            "3. Access both Apple Music and Apple TV+."
           ]
         }
       ]
     },
     {
       "id": "music",
-      "label": "Music & Audio Perks",
+      "label": "Music",
       "matches": ["spotify", "jiosaavn", "gaana", "wynk", "audible"],
       "theme": {
-        "bg": "#0b140e",
-        "surface": "#132419",
-        "secondaryBtn": "#1a3323",
-        "border": "#1db954",
-        "accentStart": "#1ed760",
-        "accentEnd": "#169c46",
-        "accentText": "#07120a",
-        "highlight": "#1ed760",
-        "divider": "#23422e"
+        "bg": "#0f1411",
+        "surface": "#17201a",
+        "accent": "#22c55e",
+        "accentText": "#07130b"
       },
       "offers": [
         {
           "match": "spotify",
           "brand": "Spotify Premium Student",
-          "offer": "Premium for ₹69/month (50% Off)",
-          "savings": "₹720/yr",
-          "proof": "College ID Card / Fee Receipt (SheerID)",
+          "price": "₹69/mo",
+          "savings": "Save ₹720/yr",
+          "proof": "College ID Card or Fee Receipt (SheerID)",
           "url": "https://www.spotify.com/in-en/student/",
           "steps": [
-            "1. Click Claim Student Offer to open Spotify Student.",
-            "2. Select your college in SheerID & upload dated ID.",
-            "3. Activate ₹69/month student plan."
+            "1. Open Spotify's student discount page.",
+            "2. Select your college in SheerID and upload your ID or fee receipt.",
+            "3. Complete checkout at ₹69/month."
           ]
         },
         {
           "match": "apple",
           "brand": "Apple Music Student (+ TV+)",
-          "offer": "₹59/mo + Free Apple TV+ included",
-          "savings": "₹1,600/yr",
-          "proof": "UNiDAYS Student Portal",
+          "price": "₹59/mo",
+          "savings": "Save ₹1,600/yr",
+          "proof": "UNiDAYS student verification",
           "url": "https://www.myunidays.com/IN/en-IN",
           "steps": [
-            "1. Verify student email/ID on UNiDAYS.",
-            "2. Select Student subscription in Apple Music.",
-            "3. Enjoy Apple Music + Apple TV+ bundle."
+            "1. Verify your student status on UNiDAYS.",
+            "2. Choose the Student plan in Apple Music.",
+            "3. Get Apple Music with complimentary Apple TV+."
           ]
         },
         {
           "match": "youtube",
           "brand": "YouTube Music + YT Premium",
-          "offer": "Ad-free Music & Videos at ₹89/mo",
-          "savings": "₹720/yr",
+          "price": "₹89/mo",
+          "savings": "Save ₹720/yr",
           "proof": "Dated College ID Card (SheerID)",
           "url": "https://www.youtube.com/premium/student",
           "steps": [
-            "1. Open YouTube Student membership page.",
-            "2. Upload dated college ID via SheerID.",
-            "3. Activate ₹89/month student billing."
-          ]
-        },
-        {
-          "match": "jiosaavn",
-          "brand": "JioSaavn Pro Student",
-          "offer": "50% Off Pro Plan (~₹49/mo)",
-          "savings": "₹600/yr",
-          "proof": "College ID / UNiDAYS Verification",
-          "url": "https://www.jiosaavn.com/pro",
-          "steps": [
-            "1. Open JioSaavn Pro Student offer.",
-            "2. Verify student enrollment.",
-            "3. Unlock ad-free downloads at half price."
+            "1. Open YouTube Student membership.",
+            "2. Verify your college ID through SheerID.",
+            "3. Activate ad-free music and video at ₹89/month."
           ]
         }
       ]
     },
     {
       "id": "devtools",
-      "label": "Dev, Design & Study Perks",
+      "label": "Study & Dev Tools",
       "matches": ["github", "notion", "figma", "jetbrains", "canva"],
       "theme": {
-        "bg": "#0d1117",
-        "surface": "#161b22",
-        "secondaryBtn": "#21262d",
-        "border": "#58a6ff",
-        "accentStart": "#79c0ff",
-        "accentEnd": "#1f6feb",
-        "accentText": "#061021",
-        "highlight": "#79c0ff",
-        "divider": "#30363d"
+        "bg": "#101318",
+        "surface": "#181d26",
+        "accent": "#38bdf8",
+        "accentText": "#07121c"
       },
       "offers": [
         {
           "match": "github",
           "brand": "GitHub Student Developer Pack",
-          "offer": "Free GitHub Pro, Copilot + Cloud Credits",
-          "savings": "₹18,000/yr",
-          "proof": "Dated College ID Card Photo",
+          "price": "Free",
+          "savings": "Save ₹18,000/yr",
+          "proof": "Dated College ID Card or College Email",
           "url": "https://education.github.com/pack",
           "steps": [
             "1. Open GitHub Education Pack.",
-            "2. Upload clear photo of dated college ID.",
-            "3. Unlock Copilot, domains & cloud credits."
+            "2. Upload a clear photo of your dated college ID.",
+            "3. Unlock developer tools once approved."
           ]
         },
         {
           "match": "notion",
           "brand": "Notion Education Plus",
-          "offer": "Free Plus Plan & Unlimited Blocks",
-          "savings": "₹8,000/yr",
+          "price": "Free",
+          "savings": "Save ₹8,000/yr",
           "proof": "Official College Email",
           "url": "https://www.notion.so/product/notion-for-education",
           "steps": [
-            "1. Sign in to Notion with your university email.",
-            "2. Go to Settings → Upgrade.",
-            "3. Claim free Education Plus plan."
+            "1. Sign in to Notion using your college email.",
+            "2. Open Settings and go to Upgrade.",
+            "3. Claim the free student workspace plan."
           ]
         },
         {
           "match": "figma",
           "brand": "Figma Education Plan",
-          "offer": "Free Professional Plan for Students",
-          "savings": "₹10,000/yr",
-          "proof": "Student Status + College Details",
+          "price": "Free",
+          "savings": "Save ₹10,000/yr",
+          "proof": "College name & graduation year",
           "url": "https://www.figma.com/education/",
           "steps": [
-            "1. Open Figma Education verification form.",
-            "2. Enter college name & graduation year.",
-            "3. Unlock unlimited team files for free."
-          ]
-        },
-        {
-          "match": "jetbrains",
-          "brand": "JetBrains All Products Pack",
-          "offer": "Free IntelliJ, PyCharm, CLion & WebStorm",
-          "savings": "₹20,000/yr",
-          "proof": "Official College Email / GitHub Pack",
-          "url": "https://www.jetbrains.com/community/education/",
-          "steps": [
-            "1. Apply on JetBrains Education with college email or GitHub.",
-            "2. Confirm verification link.",
-            "3. Activate all IDEs free for 1 year."
+            "1. Open Figma Education verification.",
+            "2. Enter your school details and graduation year.",
+            "3. Get free student access for class projects."
           ]
         }
       ]
     },
     {
-      "id": "travel",
-      "label": "Student Flight & Travel Perks",
-      "matches": ["goindigo", "airindia", "makemytrip", "easemytrip", "ixigo"],
+      "id": "lifestyle",
+      "label": "Tech & Lifestyle",
+      "matches": ["apple", "samsung", "myunidays", "studentbeans", "lenovo"],
       "theme": {
-        "bg": "#091124",
-        "surface": "#101e3d",
-        "secondaryBtn": "#172b57",
-        "border": "#3b82f6",
-        "accentStart": "#60a5fa",
-        "accentEnd": "#1d4ed8",
-        "accentText": "#061026",
-        "highlight": "#60a5fa",
-        "divider": "#233c73"
-      },
-      "offers": [
-        {
-          "match": "goindigo",
-          "brand": "IndiGo Student Fare",
-          "offer": "Up to 10% Off Base Fare + 10kg Extra Baggage",
-          "savings": "₹2,500/trip",
-          "proof": "Physical College ID Card at Check-In",
-          "url": "https://www.goindigo.in/add-on-services/student-discount.html",
-          "steps": [
-            "1. Select 'Student' passenger type on IndiGo.",
-            "2. Book eligible domestic flight.",
-            "3. Carry physical college ID to airport counter."
-          ]
-        },
-        {
-          "match": "airindia",
-          "brand": "Air India Student Offer",
-          "offer": "Up to 10% Off Base Fare + 10kg Extra Baggage",
-          "savings": "₹2,500/trip",
-          "proof": "Student ID Verification + ID at Check-In",
-          "url": "https://www.airindia.com/in/en/book/exclusive-deals/student-flight-offer.html",
-          "steps": [
-            "1. Choose Student Concession during booking.",
-            "2. Enter student ID details.",
-            "3. Present physical college ID at check-in."
-          ]
-        },
-        {
-          "match": "easemytrip",
-          "brand": "EaseMyTrip Student Flights",
-          "offer": "Extra Baggage + Zero Convenience Fee Promos",
-          "savings": "₹1,500/trip",
-          "proof": "Valid College ID Card",
-          "url": "https://www.easemytrip.com/offers/student-discount.html",
-          "steps": [
-            "1. Select Student Fare filter before searching.",
-            "2. Apply student promo code at checkout.",
-            "3. Carry valid college ID during travel."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tech",
-      "label": "Student Tech & Laptop Perks",
-      "matches": ["apple", "samsung", "lenovo", "hp", "dell"],
-      "theme": {
-        "bg": "#0c0e12",
-        "surface": "#151921",
-        "secondaryBtn": "#1c222d",
-        "border": "#38bdf8",
-        "accentStart": "#38bdf8",
-        "accentEnd": "#0284c7",
-        "accentText": "#06101c",
-        "highlight": "#38bdf8",
-        "divider": "#263042"
+        "bg": "#111317",
+        "surface": "#191c22",
+        "accent": "#a5b4fc",
+        "accentText": "#0b0d17"
       },
       "offers": [
         {
           "match": "apple",
-          "brand": "Apple Education Store",
-          "offer": "Education Savings on Mac & iPad + Offers",
-          "savings": "₹8,000+/yr",
-          "proof": "UNiDAYS / College ID Verification",
+          "brand": "Apple Education Store India",
+          "price": "Up to 10% off",
+          "savings": "Save ₹10,000+",
+          "proof": "UNiDAYS student verification",
           "url": "https://www.apple.com/in-edu/store",
           "steps": [
-            "1. Open Apple Education Store.",
+            "1. Visit the Apple Education Store India.",
             "2. Verify student status via UNiDAYS.",
-            "3. Shop with automatic education pricing."
+            "3. Shop Mac and iPad at student pricing."
           ]
         },
         {
           "match": "samsung",
-          "brand": "Samsung Student+ Store",
-          "offer": "Up to 10% Extra Off Galaxy Phones & Laptops",
-          "savings": "₹5,000+/yr",
-          "proof": "College Email / Student ID",
-          "url": "https://www.samsung.com/in/offer/online/samsung-student-store/",
+          "brand": "Samsung Student Advantage",
+          "price": "Up to 30% off",
+          "savings": "Save ₹8,000+",
+          "proof": "College Email or Student ID",
+          "url": "https://www.samsung.com/in/multistore/corporate/prelogin/",
           "steps": [
-            "1. Log in to Samsung Student+ portal.",
-            "2. Verify student credentials.",
-            "3. Unlock student-exclusive pricing."
+            "1. Open Samsung Student Advantage portal.",
+            "2. Sign in with your college email or upload ID.",
+            "3. Unlock student pricing on Galaxy devices."
           ]
         },
         {
-          "match": "lenovo",
-          "brand": "Lenovo Education Store",
-          "offer": "Extra Student Discount on ThinkPad & IdeaPad",
-          "savings": "₹6,000+/yr",
-          "proof": "SheerID Student Verification",
-          "url": "https://www.lenovo.com/in/en/d/student-laptops/",
+          "match": "myunidays",
+          "brand": "UNiDAYS Campus Perks",
+          "price": "Free membership",
+          "savings": "Save ₹5,000+/yr",
+          "proof": "College Email or Dated ID Card",
+          "url": "https://www.myunidays.com/IN/en-IN",
           "steps": [
-            "1. Open Lenovo Student Store.",
-            "2. Verify via SheerID in cart.",
-            "3. Apply instant student discount."
+            "1. Create a free UNiDAYS account.",
+            "2. Verify your university enrollment.",
+            "3. Browse tech, fashion, and lifestyle codes."
           ]
         }
       ]
