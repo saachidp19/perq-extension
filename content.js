@@ -1,9 +1,11 @@
 (function () {
+  const REMOTE_CONFIG_URL = "https://saachidp19.github.io/perq-extension/perks.json";
+  const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days cooldown after 2 dismissals
   let dismissedForSession = false;
   let lastUrl = window.location.href;
 
-  function getPerkConfig(hostname) {
-    let perkInfo = {
+  const FALLBACK_CONFIG = {
+    default: {
       brand: "Student Perk Detected",
       offer: "Check eligible student pricing & verify status",
       savings: "₹1,200/yr",
@@ -25,10 +27,10 @@
         highlight: "#38bdf8",
         divider: "#263042"
       }
-    };
-
-    if (hostname.includes("spotify")) {
-      perkInfo = {
+    },
+    sites: [
+      {
+        match: "spotify",
         brand: "Spotify Premium Student",
         offer: "Premium for ₹69/month (50% Off)",
         savings: "₹720/yr",
@@ -50,9 +52,9 @@
           highlight: "#1ed760",
           divider: "#23422e"
         }
-      };
-    } else if (hostname.includes("youtube")) {
-      perkInfo = {
+      },
+      {
+        match: "youtube",
         brand: "YouTube Premium Student",
         offer: "Ad-free YouTube + Music at ₹89/month",
         savings: "₹720/yr",
@@ -74,9 +76,9 @@
           highlight: "#ff4d67",
           divider: "#451c1c"
         }
-      };
-    } else if (hostname.includes("github")) {
-      perkInfo = {
+      },
+      {
+        match: "github",
         brand: "GitHub Student Developer Pack",
         offer: "Free GitHub Pro, Copilot + Cloud Credits",
         savings: "₹18,000/yr",
@@ -98,154 +100,96 @@
           highlight: "#79c0ff",
           divider: "#30363d"
         }
-      };
-    } else if (hostname.includes("notion")) {
-      perkInfo = {
-        brand: "Notion Education Plus",
-        offer: "Free Plus Plan & Unlimited Blocks",
-        savings: "₹8,000/yr",
-        proof: "Official College Email",
-        url: "https://www.notion.so/product/notion-for-education",
-        steps: [
-          "1. Click 'Claim Student Offer' to open Notion Education.",
-          "2. Sign in with your official university email address.",
-          "3. Upgrade workspace under Settings → Upgrade."
-        ],
-        theme: {
-          bg: "#121212",
-          surface: "#1d1d1d",
-          secondaryBtn: "#292929",
-          border: "#e5e5e5",
-          accentStart: "#38bdf8",
-          accentEnd: "#d4d4d4",
-          accentText: "#111111",
-          highlight: "#ffffff",
-          divider: "#333333"
-        }
-      };
-    } else if (hostname.includes("figma")) {
-      perkInfo = {
-        brand: "Figma Education Plan",
-        offer: "Free Professional Plan for Students",
-        savings: "₹10,000/yr",
-        proof: "Student Status + College Details",
-        url: "https://www.figma.com/education/",
-        steps: [
-          "1. Click 'Claim Student Offer' to open Figma Education.",
-          "2. Fill in your school name, graduation year & role.",
-          "3. Get verified for free student access."
-        ],
-        theme: {
-          bg: "#120d1a",
-          surface: "#1e162c",
-          secondaryBtn: "#2a1f3d",
-          border: "#a259ff",
-          accentStart: "#b67aff",
-          accentEnd: "#7c3aed",
-          accentText: "#ffffff",
-          highlight: "#c496ff",
-          divider: "#382952"
-        }
-      };
-    } else if (hostname.includes("goindigo")) {
-      perkInfo = {
-        brand: "IndiGo Student Fare",
-        offer: "Up to 10% Off Base Fare + 10kg Extra Baggage",
-        savings: "₹2,500/trip",
-        proof: "Physical College ID Card at Check-In",
-        url: "https://www.goindigo.in/add-on-services/student-discount.html",
-        steps: [
-          "1. Click 'Claim Student Offer' to view IndiGo student fare rules.",
-          "2. Select 'Student' passenger type before searching flights.",
-          "3. Carry your physical college ID card to the airport."
-        ],
-        theme: {
-          bg: "#091124",
-          surface: "#101e3d",
-          secondaryBtn: "#172b57",
-          border: "#3b82f6",
-          accentStart: "#60a5fa",
-          accentEnd: "#1d4ed8",
-          accentText: "#061026",
-          highlight: "#60a5fa",
-          divider: "#233c73"
-        }
-      };
-    } else if (hostname.includes("airindia")) {
-      perkInfo = {
-        brand: "Air India Student Offer",
-        offer: "Up to 10% Off Base Fare + 10kg Extra Baggage",
-        savings: "₹2,500/trip",
-        proof: "Student ID Verification + ID at Check-In",
-        url: "https://www.airindia.com/in/en/book/exclusive-deals/student-flight-offer.html",
-        steps: [
-          "1. Click 'Claim Student Offer' to open Air India's student page.",
-          "2. Select Student fare during booking & complete verification.",
-          "3. Show your physical college ID at check-in."
-        ],
-        theme: {
-          bg: "#17090e",
-          surface: "#291019",
-          secondaryBtn: "#3b1724",
-          border: "#e11d48",
-          accentStart: "#f43f5e",
-          accentEnd: "#be123c",
-          accentText: "#ffffff",
-          highlight: "#fb7185",
-          divider: "#4f1f30"
-        }
-      };
-    } else if (hostname.includes("samsung") || hostname.includes("apple")) {
-      const isApple = hostname.includes("apple");
-      perkInfo = {
-        brand: isApple ? "Apple Education Store" : "Samsung Student Store",
-        offer: isApple
-          ? "Education Savings on Mac & iPad + Offers"
-          : "Special Student Discounts & Offers",
-        savings: "₹5,000+/yr",
-        proof: "College ID / Student Verification",
-        url: isApple
-          ? "https://www.apple.com/in-edu/store"
-          : "https://www.samsung.com/in/offer/online/samsung-student-store/",
-        steps: [
-          "1. Click 'Claim Student Offer' to go to the Student Store.",
-          "2. Complete student verification before adding to cart.",
-          "3. Apply eligible student pricing at checkout."
-        ],
-        theme: isApple
-          ? {
-              bg: "#111113",
-              surface: "#1c1c20",
-              secondaryBtn: "#27272c",
-              border: "#a1a1aa",
-              accentStart: "#f4f4f5",
-              accentEnd: "#a1a1aa",
-              accentText: "#111111",
-              highlight: "#e4e4e7",
-              divider: "#323238"
-            }
-          : {
-              bg: "#081224",
-              surface: "#0f203d",
-              secondaryBtn: "#162d54",
-              border: "#38bdf8",
-              accentStart: "#38bdf8",
-              accentEnd: "#0284c7",
-              accentText: "#041224",
-              highlight: "#7dd3fc",
-              divider: "#1e3d70"
-            }
-      };
-    }
+      }
+    ]
+  };
 
-    return perkInfo;
+  function getSiteKey(hostname) {
+    return hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
   }
 
-  function renderBanner() {
+  function getSiteState(siteKey) {
+    return new Promise((resolve) => {
+      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.get(["perqSitePrefs"], (res) => {
+          const prefs = res.perqSitePrefs || {};
+          resolve(prefs[siteKey] || { claimed: false, dismissCount: 0, snoozeUntil: 0 });
+        });
+      } else {
+        resolve({ claimed: false, dismissCount: 0, snoozeUntil: 0 });
+      }
+    });
+  }
+
+  function saveSiteState(siteKey, patch) {
+    return new Promise((resolve) => {
+      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.get(["perqSitePrefs"], (res) => {
+          const prefs = res.perqSitePrefs || {};
+          prefs[siteKey] = { ...(prefs[siteKey] || {}), ...patch };
+          chrome.storage.local.set({ perqSitePrefs: prefs }, resolve);
+        });
+      } else {
+        resolve();
+      }
+    });
+  }
+
+  function isAlreadySubscribedPage(hostname) {
+    const bodyText = (document.body?.innerText || "").slice(0, 4000).toLowerCase();
+    if (hostname.includes("youtube")) {
+      // YouTube shows "Premium" logo/badge or "Manage membership" when user already has YT Premium
+      if (document.querySelector("ytd-topbar-logo-renderer[is-premium]")) return true;
+      if (bodyText.includes("manage membership") || bodyText.includes("student membership active")) return true;
+    }
+    if (hostname.includes("spotify")) {
+      if (bodyText.includes("premium student") && bodyText.includes("your plan")) return true;
+    }
+    return false;
+  }
+
+  async function loadConfig() {
+    try {
+      const response = await fetch(`${REMOTE_CONFIG_URL}?t=${Math.floor(Date.now() / 60000)}`, {
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("Failed to fetch remote config");
+      const remoteData = await response.json();
+      if (remoteData && Array.isArray(remoteData.sites)) {
+        return remoteData;
+      }
+    } catch (e) {
+      // Fall back to bundled rules when offline
+    }
+    return FALLBACK_CONFIG;
+  }
+
+  function resolvePerk(config, hostname) {
+    const matched = config.sites.find((site) => hostname.includes(site.match));
+    return matched || config.default || FALLBACK_CONFIG.default;
+  }
+
+  async function renderBanner() {
     if (dismissedForSession) return;
     if (document.getElementById("perq-floating-banner")) return;
 
-    const perkInfo = getPerkConfig(window.location.hostname);
+    const hostname = window.location.hostname;
+    const siteKey = getSiteKey(hostname);
+    const state = await getSiteState(siteKey);
+
+    // 1. Skip if user already marked this perk as claimed/owned
+    if (state.claimed) return;
+
+    // 2. Skip if snoozed after repeated dismissals
+    if (state.snoozeUntil && Date.now() < state.snoozeUntil) return;
+
+    // 3. Skip if page DOM indicates active subscription
+    if (isAlreadySubscribedPage(hostname)) return;
+
+    const config = await loadConfig();
+    if (dismissedForSession || document.getElementById("perq-floating-banner")) return;
+
+    const perkInfo = resolvePerk(config, hostname);
     const t = perkInfo.theme;
     const banner = document.createElement("div");
     banner.id = "perq-floating-banner";
@@ -267,7 +211,7 @@
       ">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span style="background:linear-gradient(135deg,${t.accentStart},${t.accentEnd}); color:${t.accentText}; font-weight:800; font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:0.5px;">PERQ • DETECTED</span>
-          <button id="perq-close-btn" style="background:none; border:none; color:#a1a1aa; font-size:16px; cursor:pointer;">✕</button>
+          <button id="perq-close-btn" title="Dismiss" style="background:none; border:none; color:#a1a1aa; font-size:16px; cursor:pointer;">✕</button>
         </div>
         <div style="font-size:15px; font-weight:700; margin-bottom:4px;">${perkInfo.brand}</div>
         <div style="font-size:13px; color:#d4d4d8; margin-bottom:10px;">${perkInfo.offer}</div>
@@ -287,7 +231,7 @@
             font-weight:600;
             cursor:pointer;
           ">How to Verify</button>
-          <a href="${perkInfo.url}" target="_blank" rel="noopener noreferrer" style="
+          <a id="perq-claim-link" href="${perkInfo.url}" target="_blank" rel="noopener noreferrer" style="
             flex:1.2;
             display:block;
             text-align:center;
@@ -299,6 +243,18 @@
             font-size:12px;
             font-weight:800;
           ">Claim Student Offer →</a>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <button id="perq-already-btn" style="
+            background:none;
+            border:none;
+            padding:0;
+            color:#a1a1aa;
+            font-size:11px;
+            text-decoration:underline;
+            cursor:pointer;
+          ">Already have this subscription</button>
+          <span style="font-size:10.5px; color:#71717a;">Won't ask again</span>
         </div>
         <div id="perq-steps-box" style="
           display:none;
@@ -321,10 +277,23 @@
     `;
 
     document.body.appendChild(banner);
-    document.getElementById("perq-close-btn").onclick = () => {
+
+    document.getElementById("perq-close-btn").onclick = async () => {
       dismissedForSession = true;
       banner.remove();
+      const nextCount = (state.dismissCount || 0) + 1;
+      await saveSiteState(siteKey, {
+        dismissCount: nextCount,
+        snoozeUntil: nextCount >= 2 ? Date.now() + COOLDOWN_MS : 0
+      });
     };
+
+    document.getElementById("perq-already-btn").onclick = async () => {
+      dismissedForSession = true;
+      banner.remove();
+      await saveSiteState(siteKey, { claimed: true });
+    };
+
     document.getElementById("perq-steps-btn").onclick = () => {
       const box = document.getElementById("perq-steps-box");
       box.style.display = box.style.display === "block" ? "none" : "block";
