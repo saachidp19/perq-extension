@@ -5,29 +5,199 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Perq — Student Access, Simplified</title>
   <style>
-    body { background:#0d0d11; color:#fff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; margin:0; padding:0; text-align:center; }
-    .hero { max-width:760px; margin:70px auto; padding:0 24px; }
-    .badge { display:inline-block; background:linear-gradient(135deg,#f5d061,#c59b27); color:#111; font-weight:800; font-size:12px; padding:6px 14px; border-radius:999px; letter-spacing:0.6px; margin-bottom:18px; }
-    h1 { font-size:44px; margin:0 0 16px; line-height:1.15; }
-    p { color:#a1a1aa; font-size:18px; line-height:1.6; margin-bottom:28px; }
-    .btn { display:inline-block; background:linear-gradient(135deg,#f5d061,#c59b27); color:#111; font-weight:800; text-decoration:none; padding:14px 28px; border-radius:12px; font-size:16px; margin:8px; }
-    .btn-secondary { background:#1c1c24; color:#fff; border:1px solid #2e2e3a; }
-    .steps { background:#15151c; border:1px solid #262631; border-radius:16px; padding:24px; margin-top:40px; text-align:left; }
-    .steps h2 { color:#f5d061; font-size:18px; margin-top:0; }
-    .steps ol { color:#d4d4d8; line-height:1.8; padding-left:20px; margin-bottom:0; }
-    code { background:#23232f; padding:2px 7px; border-radius:6px; color:#f5d061; }
-    footer { margin:50px 0 30px; color:#71717a; font-size:13px; }
-    footer a { color:#f5d061; text-decoration:none; }
+    :root {
+      --bg: #0b0a0f;
+      --surface: #17131a;
+      --surface-hover: #211b25;
+      --border: rgba(244, 201, 93, 0.28);
+      --silver-border: rgba(220, 226, 236, 0.26);
+      --gold: #f4c95d;
+      --gold-deep: #c59b27;
+      --silver: #dce2ec;
+      --berry: #e05a84;
+      --text: #f8f7fa;
+      --muted: #a7a4b5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(244, 201, 93, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(224, 90, 132, 0.12), transparent 34%),
+        radial-gradient(rgba(244, 201, 93, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(220, 226, 236, 0.06) 2px, transparent 2px);
+      background-size: auto, auto, 56px 56px, 84px 84px;
+      background-position: 0 0, 0 0, 0 0, 28px 34px;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    .hero {
+      max-width: 780px;
+      margin: 64px auto 48px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0b0a0f;
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(244, 201, 93, 0.22);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #fff1bd, var(--gold), var(--silver));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0b0a0f;
+      box-shadow: 0 10px 26px rgba(244, 201, 93, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--silver);
+      border: 1px solid var(--silver-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--berry);
+      color: var(--text);
+    }
+
+    .steps {
+      background: rgba(23, 19, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      text-align: left;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.48);
+    }
+
+    .steps h2 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin: 0 0 14px;
+    }
+
+    .steps h2::after {
+      content: " • VERIFIED";
+      color: var(--berry);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      vertical-align: middle;
+    }
+
+    .steps ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 0.96rem;
+    }
+
+    code {
+      background: #231d28;
+      border: 1px solid var(--silver-border);
+      color: var(--silver);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    footer {
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--berry);
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <div class="hero">
+  <main class="hero">
     <div class="badge">CHROME EXTENSION • MANIFEST V3</div>
-    <h1>Student Access, <span style="color:#f5d061;">Simplified.</span></h1>
-    <p>Perq automatically detects student-eligible websites as you browse and unlocks ₹25,000+/yr in verified discounts on Spotify, YouTube, GitHub, Notion, Figma, IndiGo, Apple & more.</p>
-    <a class="btn" href="https://github.com/saachidp19/perq-extension/archive/refs/heads/main.zip">⬇ Download Perq Extension (.zip)</a>
-    <a class="btn btn-secondary" href="https://github.com/saachidp19/perq-extension">View Source on GitHub</a>
-    <div class="steps">
+    <h1>Student Access, <span>Simplified.</span></h1>
+    <p class="subtitle">
+      Perq automatically detects student-eligible websites as you browse and unlocks ₹25,000+/yr in verified discounts on Spotify, YouTube, GitHub, Notion, Figma, IndiGo, Apple &amp; more.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/saachidp19/perq-extension/archive/refs/heads/main.zip">
+        ⬇ Download Perq Extension (.zip)
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/saachidp19/perq-extension">
+        View Source on GitHub
+      </a>
+    </div>
+
+    <section class="steps">
       <h2>⚡ 30-Second Install Guide for Teammates</h2>
       <ol>
         <li>Click <strong>Download Perq Extension (.zip)</strong> above and double-click the downloaded file to unzip it.</li>
@@ -36,8 +206,11 @@
         <li>Click <strong>Load unpacked</strong> and select the unzipped <code>perq-extension-main</code> folder.</li>
         <li>Open <strong>YouTube</strong>, <strong>Spotify</strong>, or <strong>GitHub</strong> to see Perq auto-detect student perks!</li>
       </ol>
-    </div>
-    <footer>Built by Saachi C Deshpande • <a href="privacy.html">Privacy Policy</a></footer>
-  </div>
+    </section>
+
+    <footer>
+      Built by Saachi C Deshpande • <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </main>
 </body>
 </html>
