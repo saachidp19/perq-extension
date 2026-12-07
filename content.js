@@ -1,5 +1,6 @@
 (function () {
   const REMOTE_CONFIG_URL = "https://saachidp19.github.io/perq-extension/perks.json";
+  const CLAIM_GRACE_MS = 15 * 60 * 1000; // 15 mins grace window while completing signup
   let lastUrl = window.location.href;
 
   const FALLBACK_CONFIG = {
@@ -208,19 +209,49 @@
     return hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
   }
 
+  function isCheckoutOrClaimPage(url) {
+    const u = url.toLowerCase();
+    return (
+      u.includes("/premium/student") ||
+      u.includes("/student") ||
+      u.includes("sheerid") ||
+      u.includes("education.github.com") ||
+      u.includes("in-edu/store") ||
+      u.includes("checkout") ||
+      u.includes("billing")
+    );
+  }
+
+  function detectActiveSubscription(hostname) {
+    const h = hostname.toLowerCase();
+    const pageText = (document.body?.innerText || "").slice(0, 5000).toLowerCase();
+
+    if (h.includes("youtube")) {
+      if (document.querySelector("ytd-topbar-logo-renderer[is-premium]")) return true;
+      if (pageText.includes("manage membership") || pageText.includes("student membership")) return true;
+    }
+    if (h.includes("spotify")) {
+      if (pageText.includes("premium student") && pageText.includes("your plan")) return true;
+    }
+    if (h.includes("github")) {
+      if (document.querySelector('span.Label--purple, [data-target="user-profile-frame.proBadge"]')) return true;
+    }
+    return false;
+  }
+
   function getSiteState(siteKey) {
     return new Promise((resolve) => {
       try {
         if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
           chrome.storage.local.get(["perqSitePrefs"], (res) => {
             const prefs = (res && res.perqSitePrefs) || {};
-            resolve(prefs[siteKey] || { claimed: false });
+            resolve(prefs[siteKey] || { claimed: false, pendingCheck: false, claimClickedAt: 0 });
           });
         } else {
-          resolve({ claimed: false });
+          resolve({ claimed: false, pendingCheck: false, claimClickedAt: 0 });
         }
       } catch (e) {
-        resolve({ claimed: false });
+        resolve({ claimed: false, pendingCheck: false, claimClickedAt: 0 });
       }
     });
   }
@@ -282,11 +313,26 @@
     if (!document.body) return;
     if (document.getElementById("perq-floating-banner")) return;
 
+    const currentUrl = window.location.href;
     const hostname = window.location.hostname;
     const siteKey = getSiteKey(hostname);
-    const state = await getSiteState(siteKey);
 
+    // 1. Never clutter the student signup / SheerID / checkout page itself
+    if (isCheckoutOrClaimPage(currentUrl)) return;
+
+    const state = await getSiteState(siteKey);
     if (state.claimed) return;
+
+    // 2. Auto-detect if user now has an active student subscription
+    if (detectActiveSubscription(hostname)) {
+      await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
+      return;
+    }
+
+    // 3. If user just clicked "Claim student offer", stay hidden during their signup session
+    if (state.pendingCheck && Date.now() - (state.claimClickedAt || 0) < CLAIM_GRACE_MS) {
+      return;
+    }
 
     const config = await loadConfig();
     if (!document.body || document.getElementById("perq-floating-banner")) return;
@@ -301,6 +347,7 @@
     let showSteps = false;
     let showAlternatives = false;
     let isMinimized = false;
+    let isFollowUpMode = Boolean(state.pendingCheck);
 
     const baseTheme = category.theme || {};
     const t = {
@@ -345,6 +392,98 @@
         `;
         document.getElementById("perq-reopen-pill").onclick = () => {
           isMinimized = false;
+          drawCard();
+        };
+        return;
+      }
+
+      // Follow-up check-in card on subsequent visits after clicking Claim
+      if (isFollowUpMode) {
+        banner.innerHTML = `
+          <div style="
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 372px;
+            max-width: calc(100vw - 32px);
+            background: ${t.bg};
+            color: ${t.text};
+            border: 1px solid ${t.border};
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 400;
+            z-index: 2147483647;
+            box-sizing: border-box;
+          ">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
+                <span style="font-weight:400; font-size:13px; color:${t.muted};">· Quick check-in</span>
+              </div>
+              <button type="button" id="perq-close-btn" aria-label="Minimize" style="
+                background:none;
+                border:none;
+                color:${t.muted};
+                font-size:20px;
+                line-height:1;
+                padding:2px 6px;
+                cursor:pointer;
+              ">×</button>
+            </div>
+
+            <div style="font-weight:500; font-size:17px; line-height:1.35; color:${t.text}; margin-bottom:6px;">
+              Did you get ${primaryOffer.brand}?
+            </div>
+
+            <div style="font-size:13.5px; color:${t.muted}; line-height:1.5; margin-bottom:18px;">
+              If your student plan is active, we'll hide this alert permanently.
+            </div>
+
+            <div style="display:flex; gap:10px;">
+              <button type="button" id="perq-got-it-btn" style="
+                flex: 1;
+                background: ${t.accent};
+                color: ${t.accentText};
+                border: none;
+                border-radius: 10px;
+                padding: 11px 14px;
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+              ">Yes, got it</button>
+
+              <button type="button" id="perq-not-yet-btn" style="
+                flex: 1;
+                background: ${t.surface};
+                color: ${t.text};
+                border: 1px solid ${t.border};
+                border-radius: 10px;
+                padding: 11px 14px;
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+              ">Not yet</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("perq-close-btn").onclick = () => {
+          isMinimized = true;
+          drawCard();
+        };
+
+        document.getElementById("perq-got-it-btn").onclick = async () => {
+          banner.remove();
+          await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
+        };
+
+        document.getElementById("perq-not-yet-btn").onclick = async () => {
+          isFollowUpMode = false;
+          await saveSiteState(siteKey, { pendingCheck: false, claimClickedAt: 0 });
           drawCard();
         };
         return;
@@ -425,7 +564,7 @@
             ${priceLabel} · <strong style="font-weight:700; color:${t.text};">${savingsLabel}</strong>
           </div>
 
-          <a href="${selectedOffer.url}" target="_blank" rel="noopener noreferrer" style="
+          <a id="perq-claim-link" href="${selectedOffer.url}" target="_blank" rel="noopener noreferrer" style="
             display:block;
             width:100%;
             box-sizing:border-box;
@@ -522,6 +661,15 @@
         </div>
       `;
 
+      // Hide immediately when Claim is clicked & mark pending check for future visits
+      document.getElementById("perq-claim-link").onclick = async () => {
+        banner.remove();
+        await saveSiteState(siteKey, {
+          pendingCheck: true,
+          claimClickedAt: Date.now()
+        });
+      };
+
       banner.querySelectorAll(".perq-alt-row").forEach((btn) => {
         btn.onclick = () => {
           const picked = similarOffers[Number(btn.getAttribute("data-sim-idx"))];
@@ -562,7 +710,7 @@
 
       document.getElementById("perq-already-btn").onclick = async () => {
         banner.remove();
-        await saveSiteState(siteKey, { claimed: true });
+        await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
       };
     }
 
