@@ -7,22 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #0b0a0f;
-      --surface: #17131a;
-      --surface-hover: #211b26;
-      --silver: #e2e8f0;
-      --silver-soft: #cbd5e1;
-      --silver-border: rgba(226, 232, 240, 0.18);
-      --berry: #e05a84;
-      --berry-deep: #b83b63;
-      --berry-border: rgba(224, 90, 132, 0.28);
-      --text: #f5f3f7;
-      --muted: #b0acb9;
+      --bg: #0c0e12;
+      --surface: #151921;
+      --surface-hover: #1c222d;
+      --silver: #e6edf3;
+      --silver-muted: #9fb3c8;
+      --border: rgba(159, 179, 200, 0.18);
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --text: #f0f4f8;
+      --muted: #8b9bb0;
     }
 
     * {
@@ -34,13 +33,12 @@
       padding: 0;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse at 50% -10%, rgba(224, 90, 132, 0.14), transparent 55%),
-        radial-gradient(rgba(226, 232, 240, 0.06) 1.25px, transparent 1.25px),
-        radial-gradient(rgba(224, 90, 132, 0.06) 1.5px, transparent 1.5px);
-      background-size: 100% 100%, 64px 64px, 96px 96px;
-      background-position: 0 0, 0 0, 32px 40px;
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(56, 189, 248, 0.09), transparent),
+        linear-gradient(to right, rgba(159, 179, 200, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(159, 179, 200, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
       color: var(--text);
-      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      font-family: "Inter", -apple-system, sans-serif;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
@@ -50,75 +48,72 @@
       max-width: 720px;
       margin: 72px auto 56px;
       padding: 0 24px;
-      text-align: center;
+      text-align: left;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      font-family: "JetBrains Mono", monospace;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--silver-soft);
-      background: rgba(23, 19, 26, 0.85);
-      border: 1px solid var(--silver-border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 22px;
+      font-weight: 500;
+      color: var(--silver-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
     }
 
     .eyebrow-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
-      background: var(--berry);
+      border-radius: 2px;
+      background: var(--accent);
     }
 
     h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(2.35rem, 5.2vw, 3.35rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin: 0 0 18px;
-      color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      color: var(--silver);
     }
 
-    h1 em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--berry);
+    h1 span {
+      color: var(--accent);
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 400;
-      line-height: 1.7;
-      max-width: 590px;
-      margin: 0 auto 32px;
+      line-height: 1.68;
+      max-width: 600px;
+      margin: 0 0 30px;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 12px;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.94rem;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover {
@@ -127,7 +122,7 @@
 
     .btn-primary {
       background: var(--silver);
-      color: #0b0a0f;
+      color: #0c0e12;
       border: 1px solid var(--silver);
     }
 
@@ -138,50 +133,51 @@
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--silver-soft);
-      border: 1px solid var(--silver-border);
+      color: var(--silver-muted);
+      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
       background: var(--surface-hover);
-      border-color: var(--berry-border);
-      color: var(--text);
+      border-color: var(--accent);
+      color: var(--silver);
     }
 
     .steps {
-      background: rgba(23, 19, 26, 0.9);
-      border: 1px solid var(--silver-border);
-      border-radius: 18px;
-      padding: 28px 30px;
-      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
     }
 
     .steps h2 {
-      font-family: "Fraunces", Georgia, serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
-      color: var(--text);
-      font-size: 1.3rem;
-      letter-spacing: -0.015em;
+      color: var(--silver);
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
       margin: 0 0 14px;
     }
 
     .steps ol {
       margin: 0;
       padding-left: 20px;
-      color: var(--silver-soft);
+      color: var(--silver-muted);
       line-height: 1.85;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .steps li::marker {
-      color: var(--berry);
-      font-weight: 600;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.88em;
+      font-weight: 500;
     }
 
     code {
       font-family: "JetBrains Mono", monospace;
-      background: #211b26;
-      border: 1px solid var(--silver-border);
+      background: #0c0e12;
+      border: 1px solid var(--border);
       color: var(--silver);
       padding: 2px 6px;
       border-radius: 6px;
@@ -189,20 +185,21 @@
     }
 
     footer {
-      margin-top: 44px;
+      margin-top: 36px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     footer a {
-      color: var(--silver-soft);
+      color: var(--silver-muted);
       text-decoration: none;
-      border-bottom: 1px solid var(--berry-border);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 1px;
     }
 
     footer a:hover {
-      color: var(--berry);
+      color: var(--accent);
+      border-color: var(--accent);
     }
   </style>
 </head>
@@ -210,11 +207,11 @@
   <main class="hero">
     <div class="eyebrow">
       <span class="eyebrow-dot"></span>
-      Chrome Extension · Manifest V3
+      CHROME EXTENSION · MANIFEST V3
     </div>
-    <h1>Student access, <em>simplified.</em></h1>
+    <h1>Student access, <span>simplified.</span></h1>
     <p class="subtitle">
-      Perq quietly spots student-friendly pages as you browse and walks you through discounts on Spotify, YouTube, GitHub, Notion, Figma, IndiGo, Apple, and more—without hunting through five tabs.
+      Perq detects student-eligible platforms as you browse and surfaces verified student discounts, eligibility rules, and ID verification steps for Spotify, YouTube, GitHub, Notion, Figma, IndiGo, and Apple.
     </p>
 
     <div class="actions">
@@ -222,23 +219,23 @@
         Download Extension (.zip)
       </a>
       <a class="btn btn-secondary" href="https://github.com/saachidp19/perq-extension">
-        View on GitHub
+        View Source on GitHub
       </a>
     </div>
 
     <section class="steps">
-      <h2>Quick setup for teammates</h2>
+      <h2>Local setup for teammates</h2>
       <ol>
-        <li>Download the <strong>.zip</strong> above and unzip it on your computer.</li>
-        <li>Open Chrome and go to <code>chrome://extensions</code>.</li>
-        <li>Toggle on <strong>Developer mode</strong> in the top-right corner.</li>
-        <li>Click <strong>Load unpacked</strong> and pick the unzipped <code>perq-extension-main</code> folder.</li>
-        <li>Visit <strong>YouTube</strong>, <strong>Spotify</strong>, or <strong>GitHub</strong> to see the banner appear.</li>
+        <li>Download the <strong>.zip</strong> archive and extract the folder.</li>
+        <li>Open Chrome and navigate to <code>chrome://extensions</code>.</li>
+        <li>Enable <strong>Developer mode</strong> using the toggle in the top-right corner.</li>
+        <li>Click <strong>Load unpacked</strong> and select the extracted <code>perq-extension-main</code> directory.</li>
+        <li>Open <strong>YouTube</strong>, <strong>Spotify</strong>, or <strong>GitHub</strong> to verify the Perq banner.</li>
       </ol>
     </section>
 
     <footer>
-      Made by Saachi C Deshpande · <a href="privacy.html">Privacy Policy</a>
+      Saachi C Deshpande · <a href="privacy.html">Privacy Policy</a>
     </footer>
   </main>
 </body>
